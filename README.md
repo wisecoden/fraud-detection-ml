@@ -24,9 +24,9 @@ Se um modelo simplesmente responder **"não é fraude"** para 100% das compras, 
 
 ## 2. Preparação dos Dados (Prevenção de *Data Leakage*)
 
-Toda a preparação foi construída em [`notebook/frauds.ipynb`](notebook/frauds.ipynb) garantindo **zero vazamento de informação** entre treino e teste:
+Toda a preparação foi construída em [`notebook/data-exploration-and-modeling.ipynb`](notebook/data-exploration-and-modeling.ipynb) garantindo **zero vazamento de informação** entre treino e teste:
 
-1. **Ingestão Remota Direta:** Os dados são carregados em tempo de execução via URL oficial (`https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv`), evitando versionar arquivos acima do limite de 100 MB do GitHub (protegido também via [`.gitignore`](.gitignore)).
+1. **Ingestão Remota Direta:** Os dados são carregados em tempo de execução via URL oficial (`https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv`).
 2. **Transformação Logarítmica de Valor:** Criamos `Amount_log = np.log1p(Amount)` para comprimir a forte assimetria de valores financeiros e removemos `Amount` bruto para eliminar multicolinearidade.
 3. **Engenharia Temporal Cíclica:** Extraímos `Hour_sin` e `Hour_cos` a partir de `Time`, capturando a variação de densidade de fraudes ao longo das 24 horas do dia (notadamente mais concentrada proporcionalmente na madrugada relativa, entre `0h` e `6h`).
 4. **Divisão Estratificada Antes de Qualquer Ajuste:** Aplicamos `train_test_split(..., test_size=0.30, stratify=y, random_state=42)` **antes** da padronização e do balanceamento:
@@ -103,14 +103,14 @@ Na transação fraudulenta auditada (`índice 541`, marcada com **98,58% de prob
 .
 ├── assets/                    # Gráficos exportados automaticamente pelo notebook
 ├── notebook/
-│   └── frauds.ipynb           # Notebook completo executado com todas as tabelas e curvas salvas
+│   └── data-exploration-and-modeling.ipynb  # Notebook completo executado, com os outputs salvos
 ├── .gitignore                 # Proteção contra arquivos > 100 MB (*.csv) e ambientes virtuais
 ├── requirements.txt           # Dependências Python do projeto
 └── README.md                  # Documentação técnica e resultados
 ```
 
 ### Executar no Google Colab
-Abra [`notebook/frauds.ipynb`](notebook/frauds.ipynb) diretamente no Google Colab e selecione **`Runtime -> Restart session and run all`**. O dataset será lido automaticamente pela URL oficial.
+Abra [`notebook/data-exploration-and-modeling.ipynb`](notebook/data-exploration-and-modeling.ipynb) diretamente no Google Colab e selecione **`Runtime -> Restart session and run all`**. O dataset será lido automaticamente pela URL oficial.
 
 ### Executar Localmente
 ```bash
@@ -118,5 +118,5 @@ python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-jupyter notebook notebook/frauds.ipynb
+jupyter notebook notebook/data-exploration-and-modeling.ipynb
 ```

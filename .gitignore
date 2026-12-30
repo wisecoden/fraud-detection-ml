@@ -1,4 +1,4 @@
-# Datasets (evita subir arquivos > 100 MB no GitHub, como creditcard.csv)
+# Datasets
 *.csv
 *.parquet
 *.feather
