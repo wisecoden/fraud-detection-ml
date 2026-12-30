@@ -1,0 +1,30 @@
+# Datasets (evita subir arquivos > 100 MB no GitHub, como creditcard.csv)
+*.csv
+*.parquet
+*.feather
+*.h5
+*.pkl
+data/
+raw_data/
+
+# Ambiente Virtual e Python
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter / Google Colab
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Sistema Operacional e IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
